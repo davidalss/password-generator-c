@@ -1,86 +1,58 @@
+# Gerador de Senhas em C (CLI)
 
-# 🔐 Gerador de Senhas em C
+Gerador de senhas personalizável escrito em **C11** para linha de comando (CLI). Permite escolher o tamanho da senha (de 4 a 128 caracteres) e combinar letras minúsculas, maiúsculas, números e caracteres especiais — garantindo ao menos um caractere de cada categoria selecionada com embaralhamento Fisher-Yates e avaliação automática do nível de segurança.
 
-[![Build](https://img.shields.io/badge/build-passing-brightgreen.svg)](https://github.com/davidalss)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+## Funcionalidades
 
-Um gerador de senhas seguro e personalizável feito em linguagem C, executado via terminal (CLI). Com ele, você pode criar senhas com diferentes níveis de segurança, escolhendo os critérios que deseja: letras minúsculas, maiúsculas, números e caracteres especiais. Além disso, o programa avalia a complexidade da senha gerada com base nas escolhas feitas.
+- Tamanho configurável entre **4 e 128 caracteres**
+- Seleção independente de categorias:
+  - Letras minúsculas (`a-z`)
+  - Letras maiúsculas (`A-Z`)
+  - Números (`0-9`)
+  - Caracteres especiais (`!@#$%&*`)
+- Garantia de inclusão de ao menos um caractere de cada categoria selecionada
+- Embaralhamento uniforme com algoritmo **Fisher-Yates**
+- Validação de entradas no terminal e classificação do nível de segurança (*Fraca*, *Média*, *Forte*, *Muito forte*)
 
----
+## Como compilar e executar
 
-## ✨ Funcionalidades
-
-✅ Escolha o tamanho da senha
-
-✅ Opções para incluir:
-
-- Letras minúsculas
-- Letras maiúsculas
-- Números
-- Caracteres especiais
-   
-✅ Classificação da senha:
-- Fraca
-- Segura
-- Muito segura
-- Extremamente segura
-  
-✅ Interface amigável via terminal (CLI)
-  
-✅ Código simples e didático
-
----
-
-## ⚙️ Tecnologias utilizadas
-
-- Linguagem **C**
-- Bibliotecas padrão:
-  - `stdio.h`
-  - `stdlib.h`
-  - `string.h`
-  - `time.h`
-
----
-
-## 🖥️ Como executar
-
-### 🔸 No Linux/macOS:
+### Linux / macOS
 ```bash
-gcc main.c -o gerador
+git clone https://github.com/davidalss/password-generator-c.git
+cd password-generator-c
+make
 ./gerador
 ```
 
-### 🔹 No Windows (usando GCC):
-```bash
-gcc main.c -o gerador.exe
-gerador.exe
+### Windows (MinGW / GCC)
+```powershell
+git clone https://github.com/davidalss/password-generator-c.git
+cd password-generator-c
+gcc -Wall -Wextra -std=c11 -O2 main.c -o gerador.exe
+.\gerador.exe
 ```
 
----
+## Exemplo de uso
 
-## 🎯 Objetivo
+```text
+=====================================
+   Gerador de Senhas em C - CLI
+=====================================
 
-Este projeto foi desenvolvido por **David Alisson Sarapiao Pedro** como prática para reforçar conceitos de:
+Informe o tamanho da senha (4 a 128): 16
+Incluir letras minusculas? (1 = sim / 0 = nao): 1
+Incluir letras maiusculas? (1 = sim / 0 = nao): 1
+Incluir numeros? (1 = sim / 0 = nao): 1
+Incluir caracteres especiais (!@#$%&*)? (1 = sim / 0 = nao): 1
 
-- Manipulação de strings e arrays em C
-- Geradores de números aleatórios
-- Entrada e validação de dados no terminal
-- Lógica condicional e modularização de código
+Senha gerada: K9$mPq2@vLx7#Rn4
+Nivel de seguranca: Muito forte
+```
 
----
+## Autor
 
-## 📜 Licença
+**David Pedro** — [@davidalss](https://github.com/davidalss)
 
-Distribuído sob a licença MIT. Veja `LICENSE` para mais detalhes.
+## Licença
 
----
-
-## 📬 Contato
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-David%20Alisson-blue?logo=linkedin)](https://www.linkedin.com/in/davidalss/)  
-📧 Email: david.sarapiao@gmail.com  
-💻 GitHub: [@davidsarapiao](https://github.com/davidalss)
-
----
-
-> _“Segurança começa com uma boa senha.”_ 🔐
+Distribuído sob a licença MIT.
